@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #btn{
+            background-color: yellow;
+            border-radius: 4px;
+            font-weight: bold;
+            padding: 10px;
+           
+
+        }
+        #btn:hover{
+            box-shadow: 0px 0px 30px black;
+
+        }
+
+        .w{
+            margin-left: 500px;
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <div class="w">
+
+    <h1>Flower Image Tag</h1>
+    <button id="btn">Click Me</button>
+    <br><br>
+    <img id="image-container" src="" alt="">
+
+    </div>
+
+
+
+
+    <script>
+
+
+let array = ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2OzLrc1PXduEJ1zNF1mgkm3fqrTNxWiD1wJlmH1jpEVtgesJJjjSBYJLw&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHbExi08DX6EwQYoVwLl04_7ivp2jOZjeR9_xkW1spJjms-vFm5_kfJ9pN&s=10" ,
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT72fqmrcNNBG_wB-IRq4MFHSCHUVaZMqDfDdmGsMJwIfZusa3D9PWhRCs&s=10",
+    "https://i.pinimg.com/736x/36/8c/f4/368cf4560cefea92b826325cf79129f8.jpg",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz4VbCYnnO_i_M7CZgBPs_1mb9gTIsBDEuBIB8XulecA&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3cv_iXirMnqwJMoKG6GEFvYqNcb7oJVW1rCvYNjGm1MdaxYOdBydHlczc&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-qmBjxLptBWjpSBMRFdHiePFBwRWa4kpmR3th0rqPcZGUqddrJ1SMdTk&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjZ9LWj2tf2sQ1QEvnojkNdeSw7NmGHQZULAxEI4t56G56gfv7ikc-Ntmb&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgTW51OVAmE6fSxYn86oD7rsIGmXUf6gR6sIgbltaVCw&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKlzNVb0nhc_FiO_0F4eHcIP6oQDa8OaqVrfSJr6jqdg&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRNG-BrSf13qwcPdMeGQqsHz0P-daplvFpwoAuKhhwIg&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDFkCBJkd1dQe2qb7bjE8scCEKQtRqjkUaY_NvnEe8jA&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqkFOFYtCbzpf6x5DOGmdfwjlEZpPbTfmKIDxRckfXlg&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRRO22YJOnWzXt8N7zu6s07ucI2S3rizTYiPqufgfFLQ&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRltO7uneQOV7dKPEumIxQ_erm0gCfnyo8l1xiMMJ_3eQ&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0xvWYrFR5x5PrgKBRPuVW6mURrX21NyJ2GXyMJd8oRQ&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIMMGskYC-CPh4mGKGeMZM6zE1_p8WPbtfPiof5wMYayF7E1-oSskuQiOo&s=10"
+];
+  
+let a = document.getElementById("btn"); 
+
+a.addEventListener("click", imgFunc);
+let b = document.getElementById("image-container")
+
+let count = -1 ;
+
+function imgFunc(){
+    
+    count += 1;
+   b.src = array[count]
+   if(count == 16){
+    count = 0;
+   }
+}
+
+ 
+
+
+    </script>
+    
+
+</body>
+</html>
