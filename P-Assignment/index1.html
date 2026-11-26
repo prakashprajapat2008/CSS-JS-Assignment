@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .p {
+            width: 309px;
+            height: 500px;
+            margin-left: 500px;
+            margin-top: 100px;
+            border: 2px solid black;
+        }
+
+        .b,
+        .bb,
+        .bbb {
+            width: 100px;
+            height: 30px;
+        }
+
+        img {
+            width: 309px;
+            height: 450px;
+            display: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="p">
+
+        <button class="b">1</button>
+        <button class="bb">2</button>
+        <button class="bbb">3</button>
+
+        <img id="img1" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-qmBjxLptBWjpSBMRFdHiePFBwRWa4kpmR3th0rqPcZGUqddrJ1SMdTk&s=10">
+        <img id="img2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz4VbCYnnO_i_M7CZgBPs_1mb9gTIsBDEuBIB8XulecA&s=10">
+        <img id="img3" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3cv_iXirMnqwJMoKG6GEFvYqNcb7oJVW1rCvYNjGm1MdaxYOdBydHlczc&s=10">
+
+    </div>
+
+    <script>
+
+        let a = document.getElementsByClassName("b");
+        let b = document.getElementsByClassName("bb");
+        let c = document.getElementsByClassName("bbb");
+
+        let img1 = document.getElementById("img1");
+        let img2 = document.getElementById("img2");
+        let img3 = document.getElementById("img3");
+
+        a[0].addEventListener("click", function () {
+
+            a[0].style.backgroundColor = "red";
+            a[0].style.color = "white";
+
+            b[0].style.backgroundColor = "";
+            c[0].style.backgroundColor = "";
+
+            img1.style.display = "block";
+            img2.style.display = "none";
+            img3.style.display = "none";
+        });
+
+        b[0].addEventListener("click", function () {
+
+            b[0].style.backgroundColor = "orange";
+            b[0].style.color = "black";
+
+            a[0].style.backgroundColor = "";
+            c[0].style.backgroundColor = "";
+
+            img1.style.display = "none";
+            img2.style.display = "block";
+            img3.style.display = "none";
+        });
+
+        c[0].addEventListener("click", function () {
+
+            c[0].style.backgroundColor = "pink";
+            c[0].style.color = "black";
+
+            a[0].style.backgroundColor = "";
+            b[0].style.backgroundColor = "";
+
+            img1.style.display = "none";
+            img2.style.display = "none";
+            img3.style.display = "block";
+        });
+
+    </script>
+
+</body>
+</html>
