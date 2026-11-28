@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+
+    <style>
+        body {
+            background: #222;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        h1 {
+            color: orange;
+        }
+
+        canvas {
+            background: black;
+            border: 4px solid orange;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        #status {
+            color: yellow;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>🐍 Snake Game</h1>
+
+    <h2>Score: <span id="score">0</span></h2>
+
+    <button id="start">Start Game</button>
+
+    <br>
+
+    <canvas id="board" width="300" height="300"></canvas>
+
+    <h2 id="status">Click Start Game</h2>
+
+    <p>Use Arrow Keys to Move</p>
+
+    <script>
+
+        let canvas = document.getElementById("board");
+        let ctx = canvas.getContext("2d");
+
+        let score = document.getElementById("score");
+        let status = document.getElementById("status");
+        let start = document.getElementById("start");
+
+        let snake, food, dx, dy;
+        let points = 0;
+        let active = false;
+        let timer;
+
+        // Snake and Food Size
+        let size = 8;
+
+        // Food Generate
+
+        function newFood() {
+
+            food = {
+                x: Math.floor(Math.random() * 37) * size,
+                y: Math.floor(Math.random() * 37) * size
+            };
+
+        }
+
+        // Draw Game
+
+        function draw() {
+
+            ctx.clearRect(0, 0, 300, 300);
+
+            ctx.fillStyle = "red";
+            ctx.fillRect(food.x, food.y, size, size);
+
+            ctx.fillStyle = "lime";
+
+            for (let part of snake) {
+                ctx.fillRect(part.x, part.y, size - 1, size - 1);
+            }
+
+        }
+
+        // Move Snake
+
+        function move() {
+
+            let head = {
+                x: snake[0].x + dx,
+                y: snake[0].y + dy
+            };
+
+            if (
+                head.x < 0 || head.x >= 300 ||
+                head.y < 0 || head.y >= 300
+            ) {
+                return gameOver();
+            }
+
+            let ate = head.x === food.x && head.y === food.y;
+
+            let body = ate ? snake : snake.slice(0, -1);
+
+            if (body.some(p => p.x === head.x && p.y === head.y)) {
+                return gameOver();
+            }
+
+            snake.unshift(head);
+
+            if (ate) {
+
+                points += 1;
+
+                score.innerText = points;
+
+                newFood();
+
+            } else {
+
+                snake.pop();
+
+            }
+
+            draw();
+
+        }
+
+        // Game Over
+
+        function gameOver(message = "Game Over!") {
+
+            active = false;
+
+            clearInterval(timer);
+
+            status.innerText = message + " Score: " + points;
+
+        }
+
+        // Start Game
+
+        function startGame() {
+
+            clearInterval(timer);
+
+            snake = [
+                { x: 152, y: 152 },
+                { x: 144, y: 152 },
+                { x: 136, y: 152 }
+            ];
+
+            dx = size;
+            dy = 0;
+
+            points = 0;
+
+            score.innerText = 0;
+
+            active = true;
+
+            status.innerText = "Game Started!";
+
+            newFood();
+
+            draw();
+
+            timer = setInterval(move, 250);
+
+        }
+
+        // Keyboard Events
+
+        document.addEventListener("keydown", function (e) {
+
+            if (!active) return;
+
+            if (e.key === "ArrowUp" && dy === 0) {
+                dx = 0;
+                dy = -size;
+            }
+
+            else if (e.key === "ArrowDown" && dy === 0) {
+                dx = 0;
+                dy = size;
+            }
+
+            else if (e.key === "ArrowLeft" && dx === 0) {
+                dx = -size;
+                dy = 0;
+            }
+
+            else if (e.key === "ArrowRight" && dx === 0) {
+                dx = size;
+                dy = 0;
+            }
+
+        });
+
+        // Button Click
+
+        start.addEventListener("click", startGame);
+
+        draw();
+
+    </script>
+
+</body>
+</html>
