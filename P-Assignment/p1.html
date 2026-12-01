@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        .p{
+            width: 200px;
+            height: 200px;
+            border: 2px solid black;
+            margin-top: -220px;
+            margin-left: 350px;
+        }
+
+    </style>
+
+</head>
+<body>
+    
+    <h1 id="head" class="h">Prakash Dev</h1>
+    <h1 class="h">Another Heading</h1>
+    <p class="h">This is a paragraph.</p>
+
+    <div class="p"></div>
+
+    <button class="btn">Click Me !!</button>
+
+    <script>
+        let head = document.getElementById("head");
+        console.log(head);
+        let h = document.getElementsByClassName("h");
+        console.log(h[2]);
+
+        h[2].style.color = "red";
+        h[2].style.fontSize = "30px";
+        h[2].textContent = "Dev Prakash";
+        head.style.color = "blue";
+        head.style.fontSize = "50px";
+       
+        let p = document.getElementsByClassName("p");
+        console.log(p);
+        p[0].style.borderRadius = "10px";
+        p[0].style.backgroundImage = "url('https://img.magnific.com/free-photo/closeup-shot-beautiful-butterfly-with-interesting-textures-orange-petaled-flower_181624-7640.jpg?semt=ais_hybrid&w=740&q=80')";
+        p[0].style.backgroundSize = "cover";
+        p[0].style.backgroundRepeat = "no-repeat";
+        
+        let btn = document.getElementsByClassName("btn");
+        console.log(btn[0]);
+
+        btn[0].addEventListener("click", kuch );
+        function kuch() {
+            h[1].style.color = "green";
+            btn[0].style.backgroundColor = "yellow";
+            btn[0].style.color = "black";
+        }
+
+
+
+
+    </script>  
+
+</body>
+</html>

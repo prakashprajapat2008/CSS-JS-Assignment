@@ -30,9 +30,12 @@
         
         <label for="Age">Age :-</label>
         <input type="number" id="Age" placeholder="Enter Your Age..."><br><br>
-
+        
         <label for="city">City :-</label>
         <input type="text" id="city" placeholder="Enter Your city..."><br><br>
+
+        <label for="city">Village :-</label>
+        <input type="text" id="Village" placeholder="Enter Your Village..."><br><br>
 
         <button class="p">Submit</button><br>
 
@@ -47,6 +50,7 @@
         let name = document.getElementById("name");
         let age = document.getElementById("Age");
         let city = document.getElementById("city");
+        let Village = document.getElementById("Village");
         let btn = document.querySelector(".p");
         let e = document.getElementById("e");
 
@@ -55,11 +59,13 @@
             let n = name.value;
             let a = age.value;
             let c = city.value;
+            let d = Village.value;
 
             e.innerHTML = `
                          <p>Your Name is => ${n}</p>
                          <p>Your Age is => ${a}</p>
                          <p>Your City is => ${c}</p>
+                        <p>Your Village is => ${d}</p>
                         `
 
         });

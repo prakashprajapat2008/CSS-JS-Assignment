@@ -1,139 +1,74 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Form Events DOM</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
 
     <style>
-        body {
-            background-color: #e8f0fe;
-            font-family: Arial;
-            text-align: center;
-        }
-
-        .box {
-            background-color: white;
-            width: 350px;
-            padding: 20px;
-            margin: 30px auto;
-            border-radius: 15px;
-            box-shadow: 0 0 10px gray;
-        }
-
-        input, select, textarea {
-            width: 90%;
-            padding: 10px;
-            margin: 10px;
-            border: 1px solid gray;
-            border-radius: 5px;
-        }
-
-        button {
-            padding: 10px 20px;
-            background-color: blue;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        p {
-            color: green;
-            font-weight: bold;
+        #box {
+            /* border: 1px solid; */
+            height: 100px;
         }
     </style>
+
 </head>
 
 <body>
 
-    <div class="box">
+    <form action="">
+        <fieldset>
+            <legend id="heading">Fill Info</legend>
 
-        <h2>Form Events</h2>
+            <input type="text" name="" id="input"><br><br>
 
-        <form id="myForm">
+            <textarea name="" id="about"></textarea><br><br>
 
-            <input type="text" id="name"
-            placeholder="Enter Your Name">
+            <button id="submit">Submit</button>
+        </fieldset>
+    </form>
+    <div id="box"></div>
 
-            <p id="inputMsg"></p>
-
-            <input type="email" id="email"
-            placeholder="Enter Email">
-
-            <p id="changeMsg"></p>
-
-            <select id="city">
-                <option value="">Select City</option>
-                <option value="Jaipur">Jaipur</option>
-                <option value="Delhi">Delhi</option>
-                <option value="Mumbai">Mumbai</option>
-            </select>
-
-            <textarea id="message"
-            placeholder="Enter Message"></textarea>
-
-            <p id="focusMsg"></p>
-
-            <button type="submit">Submit</button>
-
-            <button type="reset">Reset</button>
-
-        </form>
-
-        <p id="result"></p>
-
-    </div>
 
     <script>
+        let Heading = document.getElementById("heading");
+        let Input = document.getElementById("input");
+        let About = document.getElementById("about");
+        let Box = document.getElementById("box");
+        let Submit = document.getElementById("submit");
 
-        let name = document.getElementById("name");
-        let email = document.getElementById("email");
-        let city = document.getElementById("city");
-        let message = document.getElementById("message");
-        let form = document.getElementById("myForm");
+        console.log(Heading);
+        console.log(Input);
+        console.log(About);
+        console.log(Box);
+        console.log(Submit);
 
-        // 1. Input Event
-        name.addEventListener("input", function() {
-            document.getElementById("inputMsg").innerHTML =
-            "Typing: " + name.value;
-        });
+        Submit.addEventListener("click", newFunc);
 
-        // 2. Change Event
-        email.addEventListener("change", function() {
-            document.getElementById("changeMsg").innerHTML =
-            "Email: " + email.value;
-        });
+        Input.addEventListener("input", oldFunc);
 
-        // 3. Focus Event
-        message.addEventListener("focus", function() {
-            document.getElementById("focusMsg").innerHTML =
-            "Textarea is Focused";
-        });
+        function newFunc(e) {
+            e.preventDefault()
+            let a = Input.value
+            let b = About.value
 
-        // 4. Blur Event
-        message.addEventListener("blur", function() {
-            document.getElementById("focusMsg").innerHTML =
-            "Textarea Lost Focus";
-        });
+            Box.innerHTML = `<p>${b}</P>`
+            Heading.innerHTML = `${a}`
 
-        // 5. Submit Event
-        form.addEventListener("submit", function(event) {
-            event.preventDefault();
 
-            document.getElementById("result").innerHTML =
-            "Form Submitted Successfully!";
-        });
 
-        // 6. Reset Event
-        form.addEventListener("reset", function() {
-            document.getElementById("result").innerHTML =
-            "Form Reset Successfully!";
-            document.getElementById("inputMsg").innerHTML = "";
-            document.getElementById("changeMsg").innerHTML = "";
-            document.getElementById("focusMsg").innerHTML = "";
-        });
+        }
+        function oldFunc(r) {
+
+            let p = r.target.value
+            Heading.innerHTML = `${p}`
+        }
+
 
     </script>
 
 </body>
+
 </html>
