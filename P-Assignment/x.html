@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .btn {
+            width: 100px;
+            height: 100px;
+            font-size: xx-large;
+            font-weight: bolder;
+        }
+
+        #btn1,
+        #btn3,
+        #btn7,
+        #btn9 {
+            background-color: rgba(255, 0, 0, 0.277);
+        }
+
+        #btn2,
+        #btn4,
+        #btn6,
+        #btn8,
+        #btn5 {
+            background-color: rgba(255, 230, 0, 0.263);
+        }
+
+    
+
+    </style>
+
+</head>
+<body>
+
+    <div class="p">
+        <button class="btn" id="btn1"></button>
+        <button class="btn" id="btn2"></button>
+        <button class="btn" id="btn3"></button><br>
+        <button class="btn" id="btn4"></button>
+        <button class="btn" id="btn5"></button>
+        <button class="btn" id="btn6"></button><br>
+        <button class="btn" id="btn7"></button>
+        <button class="btn" id="btn8"></button>
+        <button class="btn" id="btn9"></button>
+    </div>
+
+    <script>
+
+        let btn = document.getElementsByClassName("btn")
+        console.log(btn)
+        let prev = true
+        for (let i = 0; i < btn.length; i++) {
+
+            btn[i].addEventListener("click", function () {
+                if (btn[i].innerHTML !== "") {
+                    return;
+                }
+                if (prev) {
+                    btn[i].style.color = "red"
+                    btn[i].innerHTML = "X"
+                    prev = false;
+                }
+                else {
+                    btn[i].style.color = "green"
+                    btn[i].innerHTML = "O"
+                    prev = true;
+                }
+
+            })
+
+        }
+
+    </script>
+
+</body>
+</html>

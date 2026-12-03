@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .main {
+            display: grid;
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+            /* border: 1px solid black; */
+            margin-top: 100px;
+        }
+
+        .main div {
+            width: 100%;
+            display: flex;
+            /* border: 1px solid rgba(0, 0, 0, 0.332); */
+        }
+
+        .main #cell1,
+        #cell3,
+        #cell8,
+        #cell10 {
+            background-color: rgba(255, 0, 0, 0.175);
+        }
+
+        .main #cell2,
+        #cell5,
+        #cell6,
+        #cell7,
+        #cell9 {
+            background-color: rgba(0, 255, 0, 0.175);
+        }
+
+        #cell1,
+        #cell2,
+        #cell3 {
+            border-bottom: 2px solid black;
+        }
+
+        #cell8,
+        #cell9,
+        #cell10 {
+            border-top: 2px solid black;
+        }
+
+        #cell1,
+        #cell5,
+        #cell8 {
+            border-right: 2px solid black;
+        }
+
+        #cell3,
+        #cell7,
+        #cell10 {
+            border-left: 2px solid black;
+        }
+        
+        
+    </style>
+</head>
+
+<body>
+
+    <div class="main">
+        <div>
+            <div id="cell1"></div>
+            <div id="cell2"></div>
+            <div id="cell3"></div>
+        </div>
+        <div>
+            <div id="cell5"></div>
+            <div id="cell6"></div>
+            <div id="cell7"></div>
+        </div>
+        <div>
+            <div id="cell8"></div>
+            <div id="cell9"></div>
+            <div id="cell10"></div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
