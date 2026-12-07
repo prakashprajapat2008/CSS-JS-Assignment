@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Change</title>
+
+    <style>
+        .p {
+            width: 500px;
+            height: 500px;
+            border: 2px solid black;
+            margin-left: 400px;
+        }
+
+        #l {
+            margin-left: 200px;
+            margin-top: 200px;
+        }
+
+        #d {
+            margin-left: 200px;
+            margin-top: 10px;
+        }
+
+        #btn3{
+            margin-top: 100px;
+            margin-left: 40px;
+        }
+    </style>
+
+</head>
+<body>
+    
+    <button id="btn3">Main</button>
+
+    <div class="p">
+
+        <p id="l">Prakash</p>
+
+        <button id="d">Dev</button>
+
+    </div>
+
+    <script>
+
+        let btn = document.getElementById("d");
+        let l = document.getElementById("l");
+
+        btn.addEventListener("click", ak);
+
+        function ak() {
+
+            let r = Math.floor(Math.random() * 256);
+            let g = Math.floor(Math.random() * 256);
+            let b = Math.floor(Math.random() * 256);
+
+            document.querySelector(".p").style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+
+            l.innerHTML = "Hello Prakash";
+    
+        }
+
+        
+        let bt = document.getElementById("btn3");
+        bt.addEventListener("click", handleMainClick);
+        function handleMainClick() {
+
+            let r = Math.floor(Math.random() * 256);
+            let g = Math.floor(Math.random() * 256);
+            let b = Math.floor(Math.random() * 256);
+
+            document.body.style.backgroundColor =
+                `rgb(${r}, ${g}, ${b})`;
+        };
+
+
+    </script>
+
+</body>
+</html>
