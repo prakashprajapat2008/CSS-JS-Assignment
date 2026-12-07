@@ -1,11 +1,45 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Form Submission</title>
 </head>
 <body>
-    
+
+    <h2>Form</h2>
+
+    <form id="Form">
+        <input type="text" id="name" placeholder="Enter Your Name..." required>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="message"></div>
+
+
+    <script>
+
+
+        let form = document.getElementById("Form");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+
+            document.getElementById("message").innerHTML =
+                "Thank You =>  " + name ;
+
+            document.getElementById("name").value = "";
+
+        });
+        
+    </script>
+
+
+
 </body>
 </html>
