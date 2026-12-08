@@ -1,11 +1,95 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Counter App</title>
+
+    <style>
+        #counter{
+           font-size: xxx-large;
+           margin-top: 200px;
+           margin-left: 500px;
+         }
+
+         #add,
+         #sub{
+            font-size: xx-large;
+           margin-left: 500px;
+         }
+
+
+         #sub{
+            font-size: xx-large;
+            margin-top: 50px;
+           margin-left: 500px;
+         }
+
+         #reset{
+            font-size: xx-large;
+         }
+
+    </style>
+
 </head>
 <body>
-    
+
+    <button id="sub">-</button>
+
+    <p id="counter">0</p>
+
+    <button id="add">+</button>
+
+    <button id="reset">Reset</button>
+
+    <script>
+
+        let counter = document.getElementById("counter");
+        let addButton = document.getElementById("add");
+        let subButton = document.getElementById("sub");
+        let resetButton = document.getElementById("reset");
+
+        let count = 0;
+
+        addButton.addEventListener("click", function() {
+            count++;
+            counter.innerText = count;
+
+            if (count > 0) {
+                counter.style.color = "green";
+            }
+            else if (count < 0) {
+                counter.style.color = "red";
+            }
+            else {
+                counter.style.color = "black";
+            }
+        });
+
+        subButton.addEventListener("click", function() {
+            count--;
+            counter.innerText = count;
+
+            if (count > 0) {
+                counter.style.color = "green";
+            }
+            else if (count < 0) {
+                counter.style.color = "red";
+            }
+            else {
+                counter.style.color = "black";
+            }
+        });
+
+        resetButton.addEventListener("click", function() {
+            count = 0;
+            counter.innerText = count;
+            counter.style.color = "black";
+        });
+
+    </script>
+
 </body>
 </html>
