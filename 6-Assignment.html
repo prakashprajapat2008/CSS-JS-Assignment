@@ -1,11 +1,49 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
+    <style>
+        .box {
+            width: 200px;
+            height: 200px;
+            border: 2px solid;
+            margin-top: 200px;
+            margin-left: 500px;
+        }
+
+    </style>
+
 </head>
 <body>
-    
+
+    <div class="box"></div>
+
+
+    <script>
+        let box = document.getElementsByClassName("box");
+
+        console.log(box[0]);
+
+        document.addEventListener("keydown", function(e) {
+
+            if (e.key == " ") {
+
+                let r = Math.floor(Math.random() * 256);
+                let g = Math.floor(Math.random() * 256);
+                let b = Math.floor(Math.random() * 256);
+
+                box[0].style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+
+            }
+
+        });
+
+    </script>
+
 </body>
 </html>
