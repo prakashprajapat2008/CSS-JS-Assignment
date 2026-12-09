@@ -13,20 +13,28 @@
            width: 400px;
         }
 
+        .count{
+           margin-left: 300px;
+           font-size: xx-large;
+        }
+
     </style>
 </head>
 <body>
 
 
     <input class="text" type="text">
+    <p class="count">Count :- 0</p>
 
 
     <script>
 
         let text = document.querySelector(".text");
+        let count = document.querySelector(".count");
 
         text.addEventListener("input", () => {
             text.style.backgroundColor = text.value.length > 40 ? "red" : "";
+            count.textContent = `Count: ${text.value.length}`;
         });
 
     </script>
