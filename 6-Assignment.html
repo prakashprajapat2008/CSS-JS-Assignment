@@ -9,10 +9,10 @@
 
     <style>
         .box {
-            width: 200px;
-            height: 200px;
+            width: 400px;
+            height: 400px;
             border: 2px solid;
-            margin-top: 200px;
+            margin-top: 150px;
             margin-left: 500px;
         }
 
@@ -25,6 +25,7 @@
 
 
     <script>
+        
         let box = document.getElementsByClassName("box");
 
         console.log(box[0]);
@@ -33,11 +34,11 @@
 
             if (e.key == " ") {
 
-                let r = Math.floor(Math.random() * 256);
-                let g = Math.floor(Math.random() * 256);
+                let a = Math.floor(Math.random() * 256);
                 let b = Math.floor(Math.random() * 256);
+                let c = Math.floor(Math.random() * 256);
 
-                box[0].style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+                box[0].style.backgroundColor = `rgb(${a}, ${b}, ${c})`;
 
             }
 
