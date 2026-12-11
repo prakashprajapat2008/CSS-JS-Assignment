@@ -3,9 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Random Quote Generator</title>
+    <style>
+        body {
+            text-align: center;
+            margin-top: 150px;
+            font-family: Arial, sans-serif;
+        }
+
+        #quote {
+            font-size: 24px;
+        }
+
+        #author {
+            font-size: 18px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            
+            box-shadow: 0px 0px 50px red;
+        }
+
+    </style>
 </head>
 <body>
-    
+
+    <h1>Random Quote ................................</h1>
+    <p id="quote">Click the button to get a quote!</p>
+    <p id="author"></p>
+    <button id="button">Click</button>
+
+    <script>
+
+        let arr = [{ quote: "Prakash...", author: "1" },{ quote: "Dev...", author: "2" },{ quote: "Prajapat...", author: "3" },{ quote: "Godara...", author: "4" }];
+
+        let button = document.getElementById("button");
+        let quote = document.getElementById("quote");
+        let author = document.getElementById("author");
+
+        button.addEventListener("click", function() {
+            let randomNumber = Math.floor(Math.random() * arr.length);
+            quote.textContent = arr[randomNumber].quote;
+            author.textContent = " " + arr[randomNumber].author;
+        });
+
+
+        // let btn = document.getElementById("button");
+        console.log(button)
+        button.addEventListener("click", function() {
+
+            let r = Math.floor(Math.random() * 256);
+            let g = Math.floor(Math.random() * 256);
+            let b = Math.floor(Math.random() * 256);
+
+            let color = `rgb(${r}, ${g}, ${b})`;
+            button.style.backgroundColor = color;
+
+     
+        });
+
+    </script>
+
 </body>
 </html>
