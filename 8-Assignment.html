@@ -13,17 +13,23 @@
         font-size: xxx-large;
         border-radius: 10%;
        }
+
+       #pa{
+        margin-left: 610px;
+       }
+       
     </style>
 
 </head>
 <body>
 
     <button id="btn">Dev</button>
-
+    <p id="pa">Prakash</p>
     <script>
 
         let btn = document.getElementById("btn");
-
+        let pa = document.getElementById("pa")
+        console.log(pa)
         btn.addEventListener("click", function() {
 
             let r = Math.floor(Math.random() * 256);
@@ -33,10 +39,15 @@
             let color = `rgb(${r}, ${g}, ${b})`;
             document.body.style.backgroundColor = color;
             btn.style.backgroundColor = color;
-
+            pa.innerHTML="Dev"
+            btn.innerHTML="Prakash"
+            pa.style.color="white"
+            pa.style.fontSize="50px"
         });
 
     </script>
+
+
 
 </body>
 </html>
