@@ -48,9 +48,9 @@
         let author = document.getElementById("author");
 
         button.addEventListener("click", function() {
-            let randomNumber = Math.floor(Math.random() * arr.length);
-            quote.textContent = arr[randomNumber].quote;
-            author.textContent = " " + arr[randomNumber].author;
+            let randomind = Math.floor(Math.random() * arr.length);
+            quote.textContent = arr[randomind].quote;
+            author.textContent = " " + arr[randomind].author;
         });
 
 
