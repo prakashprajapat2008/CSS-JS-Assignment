@@ -4,8 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
 </head>
 <body>
-    
+
+    <p id="para">Hello Prakash, Welcome Dev</p>
+
+    <button id="btn">Dev</button>
+
+    <script>
+        
+        let para = document.getElementById("para");
+        let btn = document.getElementById("btn");
+
+        btn.addEventListener("click", function() {
+
+            if (para.style.color == "white") {
+                para.style.color = "black";
+                para.style.backgroundColor = "white";
+            }
+            else {
+                para.style.color = "white";
+                para.style.backgroundColor = "black";
+            }
+
+        });
+
+    </script>
+
 </body>
 </html>
