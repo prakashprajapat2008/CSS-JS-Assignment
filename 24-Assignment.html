@@ -4,8 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
 </head>
 <body>
-    
+
+    <div id="status">Online</div><br>
+
+    <button id="btn">Dev</button>
+
+    <script>
+
+        let status = document.getElementById("status");
+        let btn = document.getElementById("btn");
+
+        status.style.color = "white";
+
+        btn.addEventListener("click", function() {
+
+            if (status.innerHTML == "Online") {
+                status.innerHTML = "Offline";
+                status.style.backgroundColor = "gray";
+            }
+            else {
+                status.innerHTML = "Online";
+                status.style.backgroundColor = "green";
+            }
+
+        });
+
+    </script>
+
 </body>
 </html>
