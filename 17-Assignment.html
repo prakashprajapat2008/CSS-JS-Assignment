@@ -6,6 +6,22 @@
     <title>Document</title>
 </head>
 <body>
-    
+
+    <div id="box">Hello Prakash</div><br>
+
+    <button id="btn">Dev</button>
+
+    <script>
+
+        let box = document.getElementById("box");
+        let btn = document.getElementById("btn");
+
+        btn.addEventListener("click", function() {
+            box.style.border = "3px solid green";
+            box.style.padding = "30px";
+        });
+
+    </script>
+
 </body>
 </html>

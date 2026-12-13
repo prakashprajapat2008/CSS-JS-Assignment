@@ -6,6 +6,23 @@
     <title>Document</title>
 </head>
 <body>
-    
+
+    <h1 id="heading">Hello Prakash</h1>
+
+    <button id="btn">Dev</button>
+
+    <script>
+
+        let heading = document.getElementById("heading");
+        let btn = document.getElementById("btn");
+
+        btn.addEventListener("click", function() {
+            heading.style.color = "purple";
+            heading.style.fontSize = "28px";
+            heading.style.backgroundColor = "lightyellow";
+        });
+
+    </script>
+
 </body>
 </html>
