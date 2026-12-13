@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+
+    <h2>Search Box</h2>
+
+    <input type="text" id="search" placeholder="Search here...">
+
+    <p id="count">Count :- 0</p>
+
+    <script>
+
+        let search = document.getElementById("search");
+        let count = document.getElementById("count");
+
+        search.addEventListener("input", function() {
+
+            let length = search.value.length;
+
+            count.innerHTML = length;
+
+            if (length > 40) {
+                count.style.color = "red";
+                count.style.fontWeight = "bold";
+            }
+            else {
+                count.style.color = "black";
+                count.style.fontWeight = "xx-large";
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
