@@ -1,11 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
 </head>
 <body>
-    
+
+    <h1 id="h"></h1>
+
+    <input type="number" id="age" placeholder="Enter your age...">
+
+    <button id="b">Save Age</button>
+
+    <script>
+
+        let input = document.getElementById("age")
+        let button = document.getElementById("b")
+        let h = document.getElementById("h")
+
+        button.addEventListener("click", function () {
+
+            localStorage.setItem("userAge", input.value)
+            
+            let a = Number(localStorage.getItem("userAge"))
+            console.log((a))
+            h.innerHTML = a
+
+            console.log("Age Saved")
+
+        })
+
+    </script>
+
 </body>
 </html>
