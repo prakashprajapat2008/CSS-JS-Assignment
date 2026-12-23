@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter App</title>
+
+    <style>
+        #counter{
+           font-size: xxx-large;
+           margin-top: 200px;
+           margin-left: 500px;
+         }
+
+         #add{
+            font-size: xx-large;
+           margin-left: 500px;
+         }
+
+
+         #reset{
+            font-size: xx-large;
+         }
+
+    </style>
+
+</head>
+<body>
+
+    <p id="counter">0</p>
+
+    <button id="add">+</button>
+
+
+    <script>
+
+        let counter = document.getElementById("counter");
+        let addButton = document.getElementById("add");
+
+
+        let count = Number(localStorage.getItem("count"));
+
+        if (!Number.isFinite(count)) {
+            count = 0;
+        }
+
+        function updateCounter() {
+            counter.innerText = count;
+            counter.style.color = "green";
+        }
+
+        updateCounter();
+
+        addButton.addEventListener("click", function() {
+            count += 10;
+            localStorage.setItem("count", count);
+            updateCounter();
+        });
+
+    </script>
+
+</body>
+</html>

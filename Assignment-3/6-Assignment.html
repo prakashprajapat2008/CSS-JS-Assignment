@@ -6,6 +6,28 @@
     <title>Document</title>
 </head>
 <body>
-    
+
+    <input type="number" id="siblings" placeholder="Enter number...">
+    <button id="save">Save</button>
+    <h2 id="result"></h2>
+
+    <script>
+
+        
+        let s = document.getElementById("siblings");
+        let sa = document.getElementById("save");
+        let result = document.getElementById("result");
+
+        sa.addEventListener("click", function () {
+            localStorage.setItem("siblings", s.value);
+
+            let siblings = Number(localStorage.getItem("siblings"));
+            result.innerHTML = `Siblings:- ${siblings} (${typeof siblings})`;
+            console.log(siblings);
+            console.log(typeof siblings);
+        });
+
+    </script>
+
 </body>
 </html>
