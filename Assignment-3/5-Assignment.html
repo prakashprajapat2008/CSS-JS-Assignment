@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage</title>
+</head>
+<body>
+
+    <input type="text" id="name" placeholder="Enter Name..."><br><br>
+    <input type="text" id="hobby" placeholder="Enter Hobby..."><br><br>
+    <input type="text" id="country" placeholder="Enter Country..."><br><br>
+
+    <button id="btn">Save</button>
+
+    <h2 id="h"></h2>
+
+    <script>
+        
+        let name = document.getElementById("name");
+        let hobby = document.getElementById("hobby");
+        let country = document.getElementById("country");
+        let btn = document.getElementById("btn");
+        let heading = document.getElementById("h");
+
+        btn.addEventListener("click", () => {
+
+            localStorage.setItem("name", name.value);
+            localStorage.setItem("hobby", hobby.value);
+            localStorage.setItem("country", country.value);
+
+            let n = localStorage.getItem("name");
+            let h = localStorage.getItem("hobby");
+            let c = localStorage.getItem("country");
+
+            heading.innerHTML = `My name is :- ${n}, my hobby is :- ${h}, and my country is:- ${c}`;
+        });
+
+    </script>
+
+</body>
+</html>

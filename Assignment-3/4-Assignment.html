@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script>
+        let saveCity = (city) => {
+            localStorage.setItem("city", city);
+        }
+
+        let getCity = () => {
+            let city = localStorage.getItem("city");
+
+            if (city == null) {
+                return "Not found";
+            }
+
+            return city;
+        }
+
+        saveCity("Nagaur");
+
+        console.log(getCity());
+
+    </script>
+
+</body>
+
+</html>
