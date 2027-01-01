@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1 class="h">15</h1>
+    <button class="btn">click</button>
+
+    <script>
+
+        let count=15
+        let h=document.getElementsByClassName("h")
+        console.log(h[0])
+        let btn=document.getElementsByClassName("btn")
+        console.log(btn[0])
+         btn[0].addEventListener("click",function(){
+            const countdoen=setInterval(function(){
+                count--;
+                h[0].innerHTML=count
+            
+            if(count<=0){
+                clearInterval(countdoen);
+                h[0].innerHTML="Finished"
+                h[0].style.color="red"
+            }
+             },1000);
+         })
+
+    </script>
+    
+</body>
+</html>

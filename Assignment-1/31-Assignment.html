@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <form class="f">
+        <input type="text" class="i">
+        <button type="submit" class="btn">sumbit</button>
+    </form>
+
+    <p class="p"></p>
+
+    <script>
+
+        let f=document.getElementsByClassName("f")
+        console.log(f[0])
+        let btn=document.getElementsByClassName("btn")
+        console.log(btn[0])
+
+        let i=document.getElementsByClassName("i")
+        console.log(i[0])
+        let p=document.getElementsByClassName("p")
+        console.log(p[0])
+
+        f[0].addEventListener("submit",function(event){
+            event.preventDefault();
+            let name=i[0].value
+            p[0].innerHTML="Thank you" + name +"!";
+            i[0].value=""
+        })
+        
+    </script>
+
+</body>
+</html>

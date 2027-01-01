@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        .d {
+            margin-top: 100px;
+            margin-left: 600px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="d">
+        <button class="bt">-10</button>
+        <h1 class="h">0</h1>
+        <button class="b">+10</button>
+    </div>
+
+    <script>
+
+        let count = 0
+        let bt = document.getElementsByClassName("bt")
+        console.log(bt[0])
+        let h = document.getElementsByClassName("h")
+        console.log(h[0])
+        let b = document.getElementsByClassName("b")
+        console.log(b[0])
+
+        b[0].addEventListener("click", function () {
+
+            count += 10
+            h[0].innerHTML = count
+            if (count > 50) {
+                h[0].style.color = "red"
+            }
+            else {
+                h[0].style.color = "black"
+            }
+
+        })
+
+        bt[0].addEventListener("click", function () {
+
+            count -= 10
+            h[0].innerHTML = count
+
+            if (count < 0) {
+                h[0].style.color = "orange"
+            }
+            else {
+                h[0].style.color = "black"
+            }
+
+
+
+        })
+
+
+    </script>
+
+</body>
+</html>

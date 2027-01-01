@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        .d {
+            margin-top: 100px;
+            margin-left: 500px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="d">
+        <h1 class="h">0</h1>
+        <button class="bt">Team A+1</button>
+        <h1 class="b">0</h1>
+        <button class="btn">Team B+1</button>
+    </div>
+
+    <script>
+
+        let count = 0
+        let score = 0
+        let h = document.getElementsByClassName("h")
+        console.log(h[0])
+        let bt = document.getElementsByClassName("bt")
+        console.log(bt[0])
+        let b = document.getElementsByClassName("b")
+        console.log(b[0])
+        let btn = document.getElementsByClassName("btn")
+        console.log(btn[0])
+        bt[0].addEventListener("click", function () {
+            count++
+            h[0].innerHTML = count
+            h[0].style.color = "blue"
+        })
+
+        btn[0].addEventListener("click", function () {
+            score++;
+            b[0].innerHTML = score
+            b[0].style.color = "blue"
+        })
+
+    </script>
+
+</body>
+
+</html>

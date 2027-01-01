@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body class="b">
+    <div class="div"></div>
+    <p class="p"></p>
+    <script>
+     let b=document.getElementsByClassName("b")
+     console.log(b[0])
+
+     let div=document.getElementsByClassName("div")
+     console.log(div[0])
+     let p=document.getElementsByClassName("p")
+     console.log(p[0])
+
+     document.addEventListener("keydown",function(e){
+        if(e.code=="Escape"){
+            p[0].innerHTML="Exit mode"
+            p[0].style.color="white"
+            b[0].style.backgroundColor="black"
+        }
+     })
+
+    </script>
+    
+</body>
+</html>

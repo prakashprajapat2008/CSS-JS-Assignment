@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+
+    <style>
+
+        .d{
+            margin-top: 100px;
+            margin-left: 500px;
+        }
+        .p, .z, .a, .btn{
+            font-size: 50px;    
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="d">
+        <p class="p">-</p>
+        <p class="z">0</p>
+        <p class="a">+</p>
+        <button class="btn">reset</button>
+    </div>
+
+    <script>
+
+        let count = 0;
+
+        let p = document.getElementsByClassName("p");
+        let z = document.getElementsByClassName("z");
+        let a = document.getElementsByClassName("a");
+        let btn = document.getElementsByClassName("btn");
+
+
+        a[0].addEventListener("click", function () {
+            count++;
+            z[0].innerHTML = count;
+            z[0].style.color = "green";
+        });
+
+
+        p[0].addEventListener("click", function () {
+            count--;
+            z[0].innerHTML = count;
+            z[0].style.color = "red";
+        });
+
+
+        btn[0].addEventListener("click", function () {
+            count = 0;
+            z[0].innerHTML = count;
+            z[0].style.color = "black";
+        });
+
+    </script>
+
+</body>
+
+</html>

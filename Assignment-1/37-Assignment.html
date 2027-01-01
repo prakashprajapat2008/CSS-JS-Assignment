@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="div"></div>
+
+    <script>
+
+        let div=document.getElementsByClassName("div")
+        console.log(div[0])
+        document.addEventListener("keydown",function(e){
+            e.preventDefault();
+            if(e.code=="Enter"){
+                div[0].innerHTML="Enter key detected"
+                div[0].style.backgroundColor="teal"
+            }
+
+        })
+
+    </script>
+    
+</body>
+</html>

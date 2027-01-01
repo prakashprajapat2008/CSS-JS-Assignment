@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <form class="f">
+        <input class="i" type="number">
+        <button class="btn">click</button>
+        <p class="p"></p>
+    </form>
+
+    <script>
+
+        let i=document.getElementsByClassName("i")
+        console.log(i[0])
+
+        let btn=document.getElementsByClassName("btn")
+        console.log(btn[0])
+
+        let p=document.getElementsByClassName("p")
+        console.log(p[0])
+
+        let f=document.getElementsByClassName("f")
+        console.log(f[0])
+
+        f[0].addEventListener("submit",function(e){
+            e.preventDefault();
+            if(i[0].value>=18){
+             p[0].innerHTML="Eligible"
+            }
+            else{
+                p[0].innerHTML="Not eligible"
+            }
+            
+        })
+        
+    </script>
+
+</body>
+</html>

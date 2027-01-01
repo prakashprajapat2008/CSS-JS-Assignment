@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        .d {
+            margin-top: 150px;
+            margin-left: 600px;
+        }
+   
+
+    </style>
+
+</head>
+<body>
+
+    <div class="d">
+        <h1 class="h">0</h1>
+        <button class="btn">Score</button>
+    </div>
+
+    <script>
+
+        let count = 0
+        let h = document.getElementsByClassName("h")
+        console.log(h[0])
+
+        let btn = document.getElementsByClassName("btn")
+        console.log(btn[0])
+
+        btn[0].addEventListener("click", function () {
+
+            count++
+            h[0].innerHTML = count
+            if (count >= 20) {
+                h[0].style.color = "gold"
+            }
+
+        })
+
+    </script>
+
+</body>
+</html>
