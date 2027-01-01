@@ -1,16 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Mini Todo List</title>
 </head>
-
 <body>
 
 
+    <h1>Welcome to JS Class</h1>
+    <form action="" id="form">
+        <input type="text" id="inp">
+
+        <select name="status" id="status">
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="in progress">In progress</option>
+        </select>
+
+        <input type="submit" value="submit">
+    </form>
+
+    <div id="main-cont">
+        <ul id="list">
+
+        </ul>
+    </div>
+
+
+    <script>
+
+        let inp = document.getElementById("inp");
+        let status = document.getElementById("status");
+        let form = document.getElementById("form");
+        let list = document.getElementById("list");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let task = inp.value;
+            let stat = status.value;
+
+            let li = document.createElement("li");
+            let btn = document.createElement("button");
+
+            btn.innerHTML = "Delete";
+
+            li.innerHTML = `<h4>${task}</h4>
+                    <p>Status: ${stat}</p>`;
+
+            li.appendChild(btn);
+            list.appendChild(li);
+        });
+
+        let s = document.getElementById("stat")
+        console.log(s)
+        btn.addEventListener("click", function () {
+            li.remove();
+        })
+
+    </script>
 
 </body>
-
 </html>
